@@ -11,50 +11,50 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Dense drifting clouds at top & mid sky
-  const clouds = Array.from({ length: 30 }, (_, idx) => ({
+  // Dense drifting clouds across sky
+  const clouds = Array.from({ length: 26 }, (_, idx) => ({
     x: Math.random() * w,
-    y: (idx % 3) * (h * 0.13) + Math.random() * 55,
-    r: 180 + Math.random() * 270,
-    speed: (idx % 2 === 0 ? 1 : -1) * (0.28 + Math.random() * 0.48),
-    baseAlpha: 0.28 + Math.random() * 0.22
+    y: (idx % 3) * (h * 0.14) + Math.random() * 50,
+    r: 180 + Math.random() * 260,
+    speed: (idx % 2 === 0 ? 1 : -1) * (0.25 + Math.random() * 0.42),
+    baseAlpha: 0.25 + Math.random() * 0.2
   }));
 
-  // Heavy rain across whole screen starting from top
-  const raindrops = Array.from({ length: 260 }, () => ({
+  // Light / reduced rain so it doesn't overpower the sky
+  const raindrops = Array.from({ length: 65 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    len: 16 + Math.random() * 24,
-    speedY: 14 + Math.random() * 10,
-    speedX: -3.0 - Math.random() * 1.8,
-    alpha: 0.25 + Math.random() * 0.4
+    len: 11 + Math.random() * 12,
+    speedY: 8 + Math.random() * 6,
+    speedX: -1.6 - Math.random() * 1.1,
+    alpha: 0.14 + Math.random() * 0.18
   }));
 
   let flashAlpha = 0;
   let bolts = [];
-  let nextLightning = performance.now() + 800;
+  let nextLightning = performance.now() + 1200;
 
   function createBranchingBolt() {
-    const startX = w * (0.1 + Math.random() * 0.8);
+    const startX = w * (0.12 + Math.random() * 0.76);
     let currX = startX;
     let currY = 0;
     const mainPts = [{ x: currX, y: currY }];
     const branchList = [];
-    const steps = 14 + Math.floor(Math.random() * 8);
+    const steps = 14 + Math.floor(Math.random() * 7);
 
     for (let i = 0; i < steps; i++) {
-      currX += (Math.random() - 0.5) * 80;
-      currY += (h * 0.7) / steps;
+      currX += (Math.random() - 0.5) * 75;
+      currY += (h * 0.68) / steps;
       mainPts.push({ x: currX, y: currY });
 
-      if (i > 2 && i < steps - 2 && Math.random() < 0.42) {
+      if (i > 2 && i < steps - 2 && Math.random() < 0.38) {
         let bx = currX;
         let by = currY;
         const bPts = [{ x: bx, y: by }];
         const dir = Math.random() < 0.5 ? -1 : 1;
-        for (let b = 0; b < 5; b++) {
-          bx += dir * (16 + Math.random() * 28);
-          by += 18 + Math.random() * 24;
+        for (let b = 0; b < 4; b++) {
+          bx += dir * (15 + Math.random() * 25);
+          by += 18 + Math.random() * 22;
           bPts.push({ x: bx, y: by });
         }
         branchList.push(bPts);
@@ -64,13 +64,13 @@
   }
 
   function triggerThunder() {
-    flashAlpha = 0.6 + Math.random() * 0.3;
+    flashAlpha = 0.58 + Math.random() * 0.28;
     bolts = [createBranchingBolt()];
-    if (Math.random() < 0.5) {
+    if (Math.random() < 0.45) {
       bolts.push(createBranchingBolt());
     }
     setTimeout(() => {
-      flashAlpha = Math.max(flashAlpha, 0.52);
+      flashAlpha = Math.max(flashAlpha, 0.48);
     }, 110);
   }
 
@@ -79,10 +79,9 @@
 
     if (now >= nextLightning) {
       triggerThunder();
-      nextLightning = now + 1700 + Math.random() * 2600;
+      nextLightning = now + 1900 + Math.random() * 2800;
     }
 
-    // Top & sky drifting storm clouds
     for (const c of clouds) {
       c.x += c.speed;
       if (c.x - c.r > w) c.x = -c.r;
@@ -92,9 +91,9 @@
       const grad = ctx.createRadialGradient(c.x, c.y, c.r * 0.12, c.x, c.y, c.r);
       grad.addColorStop(
         0,
-        `rgba(${36 + Math.floor(lit * 185)}, ${46 + Math.floor(lit * 200)}, ${70 + Math.floor(lit * 215)}, ${Math.min(0.78, c.baseAlpha + lit * 0.45)})`
+        `rgba(${36 + Math.floor(lit * 185)}, ${46 + Math.floor(lit * 200)}, ${70 + Math.floor(lit * 215)}, ${Math.min(0.76, c.baseAlpha + lit * 0.42)})`
       );
-      grad.addColorStop(0.55, `rgba(18, 25, 40, ${Math.min(0.62, c.baseAlpha * 0.72)})`);
+      grad.addColorStop(0.55, `rgba(18, 25, 40, ${Math.min(0.6, c.baseAlpha * 0.7)})`);
       grad.addColorStop(1, 'rgba(6, 10, 18, 0)');
 
       ctx.fillStyle = grad;
@@ -103,19 +102,18 @@
       ctx.fill();
     }
 
-    // Lightning flash + bolts
     if (flashAlpha > 0.01) {
-      ctx.fillStyle = `rgba(195, 222, 255, ${flashAlpha * 0.68})`;
+      ctx.fillStyle = `rgba(195, 222, 255, ${flashAlpha * 0.65})`;
       ctx.fillRect(0, 0, w, h);
 
       if (flashAlpha > 0.14) {
         ctx.save();
         ctx.shadowColor = '#93c5fd';
-        ctx.shadowBlur = 26;
+        ctx.shadowBlur = 24;
 
         for (const bolt of bolts) {
           ctx.strokeStyle = `rgba(245, 250, 255, ${Math.min(1, flashAlpha * 2.1)})`;
-          ctx.lineWidth = 2.7;
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
           ctx.moveTo(bolt.mainPts[0].x, bolt.mainPts[0].y);
           for (let i = 1; i < bolt.mainPts.length; i++) {
@@ -123,8 +121,8 @@
           }
           ctx.stroke();
 
-          ctx.lineWidth = 1.35;
-          ctx.strokeStyle = `rgba(191, 219, 254, ${Math.min(0.92, flashAlpha * 1.85)})`;
+          ctx.lineWidth = 1.3;
+          ctx.strokeStyle = `rgba(191, 219, 254, ${Math.min(0.9, flashAlpha * 1.8)})`;
           for (const br of bolt.branchList) {
             ctx.beginPath();
             ctx.moveTo(br[0].x, br[0].y);
@@ -139,29 +137,28 @@
       flashAlpha *= 0.87;
     }
 
-    // Rain falling from top
-    ctx.lineWidth = 1.2;
+    // Light rain drops
+    ctx.lineWidth = 1;
     for (const r of raindrops) {
       ctx.strokeStyle = `rgba(186, 230, 253, ${r.alpha})`;
       ctx.beginPath();
       ctx.moveTo(r.x, r.y);
-      ctx.lineTo(r.x + r.speedX * 1.4, r.y + r.len);
+      ctx.lineTo(r.x + r.speedX * 1.3, r.y + r.len);
       ctx.stroke();
 
       r.x += r.speedX;
       r.y += r.speedY;
       if (r.y > h) {
-        r.y = -25;
-        r.x = Math.random() * (w + 140);
+        r.y = -18;
+        r.x = Math.random() * (w + 100);
       }
-      if (r.x < -70) r.x = w + 25;
+      if (r.x < -50) r.x = w + 20;
     }
 
     requestAnimationFrame(animateStorm);
   }
   requestAnimationFrame(animateStorm);
 
-  // Scroll reveal for cards
   const revealItems = document.querySelectorAll('.reveal-box');
   if (revealItems.length) {
     const io = new IntersectionObserver(
@@ -175,7 +172,6 @@
     revealItems.forEach((el) => io.observe(el));
   }
 
-  // Audio controls
   const music = document.getElementById('bg-music');
   const audioState = document.getElementById('audio-state');
   const playBtn = document.getElementById('play-btn');
