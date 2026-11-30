@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memories — Aliza &amp; Wahab</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { min-height: 100vh; background: #05070c; color: #e6edf7; overflow-x: hidden; position: relative; }
+
+    .sky-wrapper { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #050811; pointer-events: none; }
+    .video-bg {
+      position: absolute; top: 50%; left: 50%;
+      width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.77vh;
+      transform: translate(-50%, -50%) scale(1.12);
+      border: 0; opacity: 0.48; filter: contrast(1.15) brightness(0.75);
+      pointer-events: none;
+    }
+    #storm-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .sky-vignette { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(6, 9, 15, 0.32) 0%, rgba(4, 6, 11, 0.86) 100%); pointer-events: none; z-index: 1; }
+
+    header {
+      position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: 24px 20px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .brand { font-size: 1.02rem; letter-spacing: 1px; color: #cbd5e1; }
+    .brand span { color: #ffffff; font-weight: 600; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; padding: 7px 14px; border-radius: 8px; transition: all 0.25s ease; }
+    nav a:hover, nav a.active { color: #fff; background: rgba(251, 113, 133, 0.18); box-shadow: 0 0 18px rgba(251, 113, 133, 0.3); }
+
+    .gallery-wrap { position: relative; z-index: 5; max-width: 1080px; margin: 0 auto; padding: 48px 20px 140px; }
+    .section-head { margin-bottom: 34px; }
+    .section-head span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.6px; color: #fda4af; display: block; margin-bottom: 8px; text-shadow: 0 0 12px rgba(251, 113, 133, 0.5); }
+    .section-head h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); color: #fff; margin-bottom: 8px; text-shadow: 0 0 22px rgba(255, 255, 255, 0.18); }
+    .section-head p { color: #94a3b8; font-size: 0.96rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; margin-bottom: 75px; }
+    .photo-card {
+      background: rgba(10, 15, 28, 0.74); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 18px; overflow: hidden;
+      backdrop-filter: blur(10px); box-shadow: 0 0 28px rgba(56, 189, 248, 0.1), 0 18px 40px rgba(0, 0, 0, 0.55);
+      transform: translateY(20px); opacity: 0; animation: cardRise 0.75s ease forwards;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .photo-card:nth-child(1) { animation-delay: 0.08s; }
+    .photo-card:nth-child(2) { animation-delay: 0.16s; }
+    .photo-card:nth-child(3) { animation-delay: 0.24s; }
+    .photo-card:nth-child(4) { animation-delay: 0.32s; }
+    .photo-card:nth-child(5) { animation-delay: 0.40s; }
+    .photo-card:nth-child(6) { animation-delay: 0.48s; }
+    @keyframes cardRise { to { opacity: 1; transform: translateY(0); } }
+    .photo-card:hover { transform: translateY(-6px); border-color: rgba(251, 113, 133, 0.55); box-shadow: 0 0 36px rgba(251, 113, 133, 0.28), 0 22px 50px rgba(0, 0, 0, 0.65); }
+
+    .img-box { position: relative; height: 250px; background: linear-gradient(135deg, #111827, #1e293b); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(35%) contrast(1.05); transition: transform 0.6s ease, filter 0.6s ease; }
+    .photo-card:hover .img-box img { transform: scale(1.08); filter: grayscale(0%) contrast(1.08); }
+    .img-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #94a3b8; font-size: 0.88rem; pointer-events: none; }
+    .img-fallback strong { color: #fda4af; margin-bottom: 6px; font-size: 0.95rem; }
+
+    .card-body { padding: 20px; }
+    .card-date { font-size: 0.76rem; color: #fda4af; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .card-body h3 { font-size: 1.08rem; color: #f8fafc; margin-bottom: 8px; }
+    .card-body p { font-size: 0.94rem; line-height: 1.65; color: #cbd5e1; }
+
+    .end-action { text-align: center; }
+    .glow-next-btn {
+      display: inline-block; text-decoration: none; padding: 15px 52px; border-radius: 999px;
+      font-size: 1.08rem; font-weight: 600; letter-spacing: 1.4px; color: #ffffff;
+      background: linear-gradient(135deg, #e11d48, #be123c); border: 1px solid rgba(253, 164, 175, 0.6);
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.6), 0 0 52px rgba(251, 113, 133, 0.38);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glow-next-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 34px rgba(244, 63, 94, 0.85), 0 0 72px rgba(251, 113, 133, 0.6); }
+
+    .audio-pill {
+      position: fixed; bottom: 18px; right: 18px; z-index: 40; display: flex; align-items: center; gap: 8px;
+      background: rgba(10, 15, 28, 0.9); border: 1px solid rgba(148, 163, 184, 0.28); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; color: #cbd5e1; backdrop-filter: blur(10px);
+    }
+    .audio-pill button { background: rgba(255, 255, 255, 0.1); border: none; color: #fff; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <div class="sky-wrapper">
+    <iframe class="video-bg" src="https://streamable.com/e/s08wc5?autoplay=1&muted=1&loop=1&controls=0" allow="autoplay; fullscreen"></iframe>
+    <div class="sky-vignette"></div>
+  </div>
+  <canvas id="storm-canvas"></canvas>
+
+  <header>
+    <div class="brand"><span>Aliza</span> &amp; <span>Wahab</span> — Last Chapter</div>
+    <nav>
+      <a href="index.html">Ending</a>
+      <a href="letter.html">Unsaid Words</a>
+      <a href="memories.html" class="active">Memories</a>
+      <a href="shayari.html">Shayari</a>
+      <a href="closure.html">Closure</a>
+    </nav>
+  </header>
+
+  <main class="gallery-wrap">
+    <div class="section-head">
+      <span>Waqt Jo Tham Gaya</span>
+      <h1>Aliza Aur Wahab Ki Yaadein</h1>
+      <p>Folder mein <strong>pic1.jpg</strong> se <strong>pic6.jpg</strong> tak apni tasveerein rakhein.</p>
+    </div>
+
+    <section class="grid">
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic1.jpg" alt="Memory 1" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic1.jpg</strong><span>Pehli Mulaqat / Yaadgar Lamha</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Chapter 01</span><h3>Jab Sab Shuru Hua</h3><p>Wo din jab bina kisi fikar ke sirf ek doosre ki baaton mein sukoon milta tha.</p></div>
+      </article>
+
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic2.jpg" alt="Memory 2" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic2.jpg</strong><span>Muskurahat Ka Pal</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Chapter 02</span><h3>Tumhari Hansi</h3><p>Aliza ki ek muskurahat Wahab ke poore din ki thakan mita deti thi.</p></div>
+      </article>
+
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic3.jpg" alt="Memory 3" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic3.jpg</strong><span>Raaton Ki Baatein</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Chapter 03</span><h3>Der Raat Tak Baatein</h3><p>Ghanton baat karne ke baad bhi lagta tha ke abhi to kuch kaha hi nahi.</p></div>
+      </article>
+
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic4.jpg" alt="Memory 4" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic4.jpg</strong><span>Chhoti Narazgi</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Chapter 04</span><h3>Roothna Aur Manana</h3><p>Har chhoti ladaai ke baad phir se wahi apnapan laut aata tha.</p></div>
+      </article>
+
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic5.jpg" alt="Memory 5" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic5.jpg</strong><span>Adhoore Khawab</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Chapter 05</span><h3>Aane Wale Kal Ke Khawab</h3><p>Jo sapne saath dekhe thay, aaj wo bas is screen par yaad ban kar reh gaye.</p></div>
+      </article>
+
+      <article class="photo-card">
+        <div class="img-box">
+          <img src="pic6.jpg" alt="Memory 6" onerror="this.style.display='none'" />
+          <div class="img-fallback"><strong>pic6.jpg</strong><span>Aakhri Mod</span></div>
+        </div>
+        <div class="card-body"><span class="card-date">Final Frame</span><h3>Khamosh Alvida</h3><p>Waqt guzar jayega, par ye yaadein hamesha dil ke kisi kone mein zinda rahengi.</p></div>
+      </article>
+    </section>
+
+    <div class="end-action">
+      <a href="shayari.html" class="glow-next-btn">Next</a>
+    </div>
+  </main>
+
+  <audio id="bg-music" loop preload="auto" autoplay><source src="sad-song.mp3" type="audio/mpeg" /></audio>
+  <div class="audio-pill">
+    <span id="audio-state">Audio: Paused</span>
+    <button type="button" id="play-btn">Play</button>
+    <button type="button" id="mute-btn">Mute</button>
+  </div>
+
+  <script src="storm.js"></script>
+</body>
+</html>
