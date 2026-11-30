@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shayari — Aliza &amp; Wahab</title>
+  <title>شاعری — آپ اور وہاب</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; }
     body { min-height: 100vh; background: #05070c; color: #e6edf7; overflow-x: hidden; position: relative; }
 
     .sky-wrapper { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #050811; pointer-events: none; }
@@ -13,18 +13,18 @@
       position: absolute; top: 50%; left: 50%;
       width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.77vh;
       transform: translate(-50%, -50%) scale(1.12);
-      border: 0; opacity: 0.48; filter: contrast(1.15) brightness(0.75);
+      border: 0; opacity: 0.52; filter: contrast(1.15) brightness(0.76);
       pointer-events: none;
     }
     #storm-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-    .sky-vignette { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(6, 9, 15, 0.32) 0%, rgba(4, 6, 11, 0.86) 100%); pointer-events: none; z-index: 1; }
+    .sky-vignette { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(6, 9, 15, 0.3) 0%, rgba(4, 6, 11, 0.85) 100%); pointer-events: none; z-index: 1; }
 
     header {
-      position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: 24px 20px 14px;
+      position: relative; z-index: 10; max-width: 1080px; margin: 0 auto; padding: 22px 20px 14px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
-    .brand { font-size: 1.02rem; letter-spacing: 1px; color: #cbd5e1; }
+    .brand { font-size: 1rem; letter-spacing: 0.5px; color: #cbd5e1; }
     .brand span { color: #ffffff; font-weight: 600; }
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
     nav a { text-decoration: none; color: #cbd5e1; font-size: 0.88rem; padding: 7px 14px; border-radius: 8px; transition: all 0.25s ease; }
@@ -32,25 +32,25 @@
 
     .poetry-wrap { position: relative; z-index: 5; max-width: 860px; margin: 0 auto; padding: 52px 20px 140px; }
     .head { margin-bottom: 36px; }
-    .head span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.6px; color: #fda4af; display: block; margin-bottom: 8px; text-shadow: 0 0 12px rgba(251, 113, 133, 0.5); }
-    .head h1 { font-size: clamp(2rem, 4.2vw, 3rem); color: #fff; text-shadow: 0 0 22px rgba(255, 255, 255, 0.18); }
+    .head span { font-size: 0.9rem; color: #fda4af; display: block; margin-bottom: 8px; text-shadow: 0 0 12px rgba(251, 113, 133, 0.5); }
+    .head h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); color: #ffffff; line-height: 1.7; text-shadow: 0 0 22px rgba(255, 255, 255, 0.18); }
 
     .sher-list { display: flex; flex-direction: column; gap: 28px; margin-bottom: 75px; }
     .sher-card {
-      background: rgba(10, 15, 28, 0.74); border: 1px solid rgba(251, 113, 133, 0.25); border-left: 3px solid #fb7185;
+      background: rgba(10, 15, 28, 0.74); border: 1px solid rgba(251, 113, 133, 0.25); border-right: 3px solid #fb7185;
       border-radius: 18px; padding: 30px 28px; backdrop-filter: blur(12px);
       box-shadow: 0 0 32px rgba(225, 29, 72, 0.16), 0 18px 42px rgba(0, 0, 0, 0.55);
       opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.35s ease;
     }
     .sher-card.shown { opacity: 1; transform: translateY(0); }
     .sher-card:hover { box-shadow: 0 0 42px rgba(251, 113, 133, 0.3), 0 20px 50px rgba(0, 0, 0, 0.65); }
-    .sher-card p { font-size: 1.18rem; line-height: 1.95; color: #f8fafc; font-style: italic; text-shadow: 0 0 14px rgba(255, 255, 255, 0.15); }
-    .sher-tag { display: block; margin-top: 12px; font-size: 0.82rem; color: #94a3b8; }
+    .sher-card p { font-size: 1.32rem; line-height: 2.2; color: #f8fafc; text-shadow: 0 0 14px rgba(255, 255, 255, 0.15); }
+    .sher-tag { display: block; margin-top: 12px; font-size: 0.92rem; color: #94a3b8; }
 
     .end-action { text-align: center; }
     .glow-next-btn {
-      display: inline-block; text-decoration: none; padding: 15px 52px; border-radius: 999px;
-      font-size: 1.08rem; font-weight: 600; letter-spacing: 1.4px; color: #ffffff;
+      display: inline-block; text-decoration: none; padding: 14px 52px; border-radius: 999px;
+      font-size: 1.05rem; font-weight: 600; letter-spacing: 1.4px; color: #ffffff;
       background: linear-gradient(135deg, #e11d48, #be123c); border: 1px solid rgba(253, 164, 175, 0.6);
       box-shadow: 0 0 24px rgba(225, 29, 72, 0.6), 0 0 52px rgba(251, 113, 133, 0.38);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -58,7 +58,7 @@
     .glow-next-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 34px rgba(244, 63, 94, 0.85), 0 0 72px rgba(251, 113, 133, 0.6); }
 
     .audio-pill {
-      position: fixed; bottom: 18px; right: 18px; z-index: 40; display: flex; align-items: center; gap: 8px;
+      position: fixed; bottom: 18px; left: 18px; z-index: 40; display: flex; align-items: center; gap: 8px;
       background: rgba(10, 15, 28, 0.9); border: 1px solid rgba(148, 163, 184, 0.28); padding: 8px 14px;
       border-radius: 999px; font-size: 0.82rem; color: #cbd5e1; backdrop-filter: blur(10px);
     }
@@ -73,7 +73,7 @@
   <canvas id="storm-canvas"></canvas>
 
   <header>
-    <div class="brand"><span>Aliza</span> &amp; <span>Wahab</span> — Last Chapter</div>
+    <div class="brand"><span>Aap</span> &amp; <span>Wahab</span> — Last Chapter</div>
     <nav>
       <a href="index.html">Ending</a>
       <a href="letter.html">Unsaid Words</a>
@@ -85,29 +85,29 @@
 
   <main class="poetry-wrap">
     <div class="head">
-      <span>Dil Ki Awaz • Two-Line Poetry</span>
-      <h1>Adhoore Lafz — Aliza &amp; Wahab</h1>
+      <span>دل کی آواز • اردو شاعری</span>
+      <h1>ادھورے لفظ — آپ کے نام</h1>
     </div>
 
     <section class="sher-list">
       <article class="sher-card reveal-box">
-        <p>"Raat bhar barish aur badalon ka shor raha,<br />Ek tera khayal tha jo har pal dil ke paas raha."</p>
-        <span class="sher-tag">— Wahab</span>
+        <p>گھنگھور گھٹا، کڑکتی بجلی اور دل کا سناٹا<br />ہر شور کے بیچ بس آپ کی یاد کا ٹھہراؤ رہا</p>
+        <span class="sher-tag">— وہاب</span>
       </article>
 
       <article class="sher-card reveal-box">
-        <p>"Bichhad ke tujh se kisi aur ka hona mumkin hi kahan,<br />Ek Aliza hi to thi jo poori zindagi ban gayi thi."</p>
-        <span class="sher-tag">— Wahab</span>
+        <p>بچھڑ کر آپ سے کسی اور کا ہونا ممکن ہی کہاں<br />اک آپ ہی تو تھیں جو پوری زندگی بن گئی تھیں</p>
+        <span class="sher-tag">— وہاب</span>
       </article>
 
       <article class="sher-card reveal-box">
-        <p>"Khatam to ho gayi har baat ek hi raat mein,<br />Par teri yaad ka silsila abhi baqi hai."</p>
-        <span class="sher-tag">— Aliza &amp; Wahab</span>
+        <p>ختم تو ہو گئی ہر بات ایک ہی رات میں<br />پر آپ کی یاد کا سلسلہ ابھی باقی ہے</p>
+        <span class="sher-tag">— آپ اور وہاب</span>
       </article>
 
       <article class="sher-card reveal-box">
-        <p>"Shikwa nahi ke tum ne raasta badal liya,<br />Dard bas itna hai ke hum akele reh gaye."</p>
-        <span class="sher-tag">— Wahab</span>
+        <p>شکوہ نہیں کہ آپ نے راستہ بدل لیا<br />درد بس اتنا ہے کہ ہم تنہا رہ گئے</p>
+        <span class="sher-tag">— وہاب</span>
       </article>
     </section>
 
